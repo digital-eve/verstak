@@ -12,7 +12,8 @@ if [ -n "$note" ]; then  # T3 append-only: никогда не перезапи�
   while [ -e "$d" ]; do d="$BRIDGE_ME/$n-$i.md"; i=$((i+1)); done
   mkdir -p "$BRIDGE_ME"; cp "$note" "$d"; echo "bridge-send: -> $d"
 fi
-if [ -n "$seen" ]; then  # T4: курсор только вперёд
+if [ -n "$seen" ]; then  # T4: курсор только вперёд; T8: папка может ещё не существовать (новичок только читает)
+  mkdir -p "$BRIDGE_ME"
   cur=$(cat "$CUR" 2>/dev/null || echo none)
   if [ "$cur" = none ] || [[ "$seen" > "$cur" ]]; then echo "$seen" > "$CUR"
   else echo "bridge-send: курсор остаётся $cur (монотонный, T4)"; fi
